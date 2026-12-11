@@ -982,6 +982,7 @@
   }
   .foot-copy a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--rule-strong); }
   .foot-copy a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .foot-legal { margin-top: var(--s-2); padding-top: 0; border-top: 0; letter-spacing: .04em; }
 
 
   .topnav a[aria-current="page"] { color: var(--accent); background: var(--accent-wash); }
