@@ -1,9 +1,9 @@
 <section class="hero hero-page" id="top">
   <div class="hero-in">
-    <p class="eyebrow">Lộ trình · cập nhật tháng 11/2026</p>
+    <p class="eyebrow">Lộ trình · cập nhật tháng 12/2026</p>
     <h1 class="h1">Đã xong gì, và tiếp theo là gì</h1>
     <p class="hero-sub">
-      Specification đã final. Từ đó việc tập trung vào Unity: <code>com.fomoxa.networking</code> 0.3.4 đã phát
+      Specification đã final. Từ đó việc tập trung vào Unity: <code>com.fomoxa.networking</code> 0.11.2 đã phát
       hành, kèm backend physics Rapier, transport Steam, dịch vụ fRPC, server console và template backend cho game.
       Các bước tiếp theo đi theo nhu cầu của game.
     </p>
@@ -94,15 +94,78 @@
           </div>
         </div>
 
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Đã xong · tháng 11/2026</span>
+            <span class="phase-t">Bản 0.3.5 tới 0.5.0: state, RPC và message khai báo trong code</span>
+            <ul class="card-list">
+              <li>State và input là các field có attribute, còn RPC nhận bao nhiêu tham số cũng được. Package sinh model mang chúng và cảnh báo khi một thay đổi làm các bản build cũ không kết nối được nữa.</li>
+              <li><code>NetworkTransform</code> có thể lấy pose từ client của owner. Server có thể từ chối từng mẫu bằng một bộ lọc.</li>
+              <li>Message thô và message xác thực cũng là các method có attribute.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Đã xong · tháng 11/2026</span>
+            <span class="phase-t">Bản 0.6.0 và 0.7.0: nhiều phòng và băng thông</span>
+            <ul class="card-list">
+              <li>Nhiều instance của cùng một scene trên một server, mỗi instance có người chơi riêng và, khi cần, có physics world riêng. <a href="https://github.com/fomoxa/unity-docs/blob/main/vi/deploy/multiple-rooms.md">Nhiều phòng trên một server</a> dựng một sảnh chờ với các phòng.</li>
+              <li>Cập nhật nhỏ hơn: transform của một tick đi chung một message, vị trí và góc quay được làm tròn, trục không đổi thì không gửi.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Đã xong · tháng 12/2026</span>
+            <span class="phase-t">Bản 0.8.0: tính năng của object</span>
+            <ul class="card-list">
+              <li>Network object lồng nhau, object cha mà server đổi được lúc chạy, và pool object dựng sẵn.</li>
+              <li>Lag compensation: server đưa object về chỗ mà client đã thấy, để kiểm tra trúng đích.</li>
+              <li>Owner authority cho <code>NetworkAnimator</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Đã xong · tháng 12/2026</span>
+            <span class="phase-t">Bản 0.9.0 và 0.10.0: một class cho Unity và server console</span>
+            <ul class="card-list">
+              <li>Cùng một class <code>NetworkBehaviour</code> biên dịch được trong Unity và trong server console; server này có thể trim hoặc biên dịch bằng Native AOT. Có hướng dẫn <a href="https://github.com/fomoxa/unity-docs/blob/main/vi/console-server/converting.md">chuyển code server Unity</a>.</li>
+              <li>Body con và joint của prefab trên server console, và joint của Rapier có thể gãy hoặc được chuyển từ <code>ConfigurableJoint</code>.</li>
+              <li>Cửa sổ Setup và sample Quickstart cho project mới.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Đã xong · tháng 12/2026</span>
+            <span class="phase-t">Bản 0.11.0 tới 0.11.2: dòng thời gian animation, Unity 7 beta và IPv6</span>
+            <ul class="card-list">
+              <li>Dòng thời gian animation mà server chạy mỗi tick, có Unity hay không, nên đòn đánh và event của nó không phụ thuộc vào <code>Animator</code> ở server.</li>
+              <li>Build WebGL trên Unity 7. Package đã được kiểm với bản beta 7000.0.0b2 trên Windows.</li>
+              <li>Server nhận IPv4 và IPv6 trên cùng một port, và client UDP vào được từ mạng chỉ có IPv6. Đã kiểm trên Windows và Linux.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="phase phase-now">
           <span class="phase-dot" aria-hidden="true"></span>
           <div class="phase-body">
             <span class="phase-when">Tiếp theo</span>
-            <span class="phase-t">Unity trên CoreCLR</span>
+            <span class="phase-t">Unity 7</span>
             <p class="body">
-              Khi Unity chạy script trên CoreCLR, theo kế hoạch của Unity là từ Unity 6.8, một phiên bản của package chuyển sang
-              <code>AesGcm</code>, <code>X509Chain</code> và <code>Socket.Send</code> của .NET và bỏ các phần đang phải lách
-              quanh Mono.
+              Trước khi Unity 7 hết giai đoạn beta, package thay các API mà Unity 7 sắp gỡ và xử lý các cảnh báo mới của
+              analyzer, trong package lẫn trong code được sinh ra. Unity 6 vẫn được hỗ trợ.
             </p>
             <span class="status s-plan inline">Dự kiến</span>
           </div>
@@ -114,9 +177,8 @@
             <span class="phase-when">Sau đó</span>
             <span class="phase-t">Tính năng theo nhu cầu của game</span>
             <p class="body">
-              Luật observer ghép nhiều điều kiện, nhiều bản của cùng một scene, network object lồng nhau,
-              transport relay như Epic và Unity Relay, <code>NetworkTransform</code> do client quyết định, pool object
-              dựng sẵn, thêm tuỳ chọn RPC, spawn và ownership dự đoán, và IPv6. Mỗi việc bắt đầu khi có game cần.
+              Luật observer ghép nhiều điều kiện, transport relay như Epic và Unity Relay, thêm tuỳ chọn RPC,
+              spawn và ownership dự đoán. Mỗi việc bắt đầu khi có game cần.
             </p>
             <span class="status s-plan inline">Dự kiến</span>
           </div>

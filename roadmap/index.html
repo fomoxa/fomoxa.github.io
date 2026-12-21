@@ -48,10 +48,10 @@
 
 <section class="hero hero-page" id="top">
   <div class="hero-in">
-    <p class="eyebrow">Roadmap · updated November 2026</p>
+    <p class="eyebrow">Roadmap · updated December 2026</p>
     <h1 class="h1">What is done, and what comes next</h1>
     <p class="hero-sub">
-      The specification is final. The work since then has been on Unity: <code>com.fomoxa.networking</code> 0.3.4
+      The specification is final. The work since then has been on Unity: <code>com.fomoxa.networking</code> 0.11.2
       is out with a Rapier physics backend, a Steam transport, fRPC services, a console server and a game backend template.
       What comes next follows what games need.
     </p>
@@ -142,15 +142,78 @@
           </div>
         </div>
 
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Done · November 2026</span>
+            <span class="phase-t">Releases 0.3.5 to 0.5.0: state, RPCs and messages declared in code</span>
+            <ul class="card-list">
+              <li>State and input are fields with attributes, and an RPC takes any number of parameters. The package generates the models that carry them and warns when a change stops older builds from connecting.</li>
+              <li><code>NetworkTransform</code> can take its pose from the owner's client. The server can reject each sample with a filter.</li>
+              <li>Raw messages and authentication messages are methods with attributes too.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Done · November 2026</span>
+            <span class="phase-t">Releases 0.6.0 and 0.7.0: rooms and bandwidth</span>
+            <ul class="card-list">
+              <li>Several instances of one scene on one server, each with its own players and, if needed, its own physics worlds. <a href="https://github.com/fomoxa/unity-docs/blob/main/deploy/multiple-rooms.md">Multiple rooms on one server</a> builds a lobby with rooms.</li>
+              <li>Smaller updates: the transforms of a tick share one message, positions and rotations are rounded, and axes that did not change are left out.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Done · December 2026</span>
+            <span class="phase-t">Release 0.8.0: object features</span>
+            <ul class="card-list">
+              <li>Nested network objects, a parent that the server can change at run time, and a built-in object pool.</li>
+              <li>Lag compensation: the server moves objects back to where a client saw them, for hit tests.</li>
+              <li>Owner authority for <code>NetworkAnimator</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Done · December 2026</span>
+            <span class="phase-t">Releases 0.9.0 and 0.10.0: one class for Unity and the console server</span>
+            <ul class="card-list">
+              <li>The same <code>NetworkBehaviour</code> class compiles in Unity and in a console server, which can be trimmed or compiled with Native AOT. A guide covers <a href="https://github.com/fomoxa/unity-docs/blob/main/console-server/converting.md">converting Unity server code</a>.</li>
+              <li>Child bodies and joints of prefabs on the console server, and Rapier joints that can break or are converted from <code>ConfigurableJoint</code>.</li>
+              <li>A Setup window and a Quickstart sample for new projects.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Done · December 2026</span>
+            <span class="phase-t">Releases 0.11.0 to 0.11.2: animation timelines, Unity 7 beta and IPv6</span>
+            <ul class="card-list">
+              <li>An animation timeline that the server runs every tick with or without Unity, so attacks and their events do not depend on an <code>Animator</code> on the server.</li>
+              <li>WebGL builds on Unity 7. The package was tested with the beta 7000.0.0b2 on Windows.</li>
+              <li>Servers accept IPv4 and IPv6 on one port, and UDP clients can join from a network that only has IPv6. Tested on Windows and Linux.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="phase phase-now">
           <span class="phase-dot" aria-hidden="true"></span>
           <div class="phase-body">
             <span class="phase-when">Next</span>
-            <span class="phase-t">Unity on CoreCLR</span>
+            <span class="phase-t">Unity 7</span>
             <p class="body">
-              When Unity runs scripts on CoreCLR, which Unity plans from Unity 6.8, a version of the package moves to
-              .NET's own <code>AesGcm</code>, <code>X509Chain</code> and <code>Socket.Send</code> and drops the parts that work
-              around Mono.
+              Before Unity 7 leaves beta, the package replaces the Unity APIs that Unity 7 is going to remove and clears the
+              new analyzer warnings, in the package and in the code it generates. Unity 6 stays supported.
             </p>
             <span class="status s-plan inline">Planned</span>
           </div>
@@ -162,10 +225,8 @@
             <span class="phase-when">Then</span>
             <span class="phase-t">Features as games need them</span>
             <p class="body">
-              Observer rules that combine several conditions, several copies of one scene, nested network objects,
-              relay transports such as Epic and Unity Relay, a client-authoritative
-              <code>NetworkTransform</code>, a built-in object pool, more RPC options, predicted spawning and ownership,
-              and IPv6. Each one starts when a game needs it.
+              Observer rules that combine several conditions, relay transports such as Epic and Unity Relay,
+              more RPC options, and predicted spawning and ownership. Each one starts when a game needs it.
             </p>
             <span class="status s-plan inline">Planned</span>
           </div>
