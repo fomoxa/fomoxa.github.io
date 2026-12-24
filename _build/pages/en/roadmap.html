@@ -3,7 +3,7 @@
     <p class="eyebrow">Roadmap · updated December 2026</p>
     <h1 class="h1">What is done, and what comes next</h1>
     <p class="hero-sub">
-      The specification is final. The work since then has been on Unity: <code>com.fomoxa.networking</code> 0.11.2
+      The specification is final. The work since then has been on Unity: <code>com.fomoxa.networking</code> 0.12.0
       is out with a Rapier physics backend, a Steam transport, fRPC services, a console server and a game backend template.
       What comes next follows what games need.
     </p>
@@ -158,6 +158,20 @@
           </div>
         </div>
 
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Done · December 2026</span>
+            <span class="phase-t">Release 0.12.0: observer rules, RPC options, state settings, predicted spawning</span>
+            <ul class="card-list">
+              <li>A network object can list its own observer rules, and a player sees it only when every rule agrees.</li>
+              <li>RPC options that skip the owner, also run the method where it is called, or keep the last call for players who see the object later.</li>
+              <li>State that only the owner receives, such as the cards in a hand, and state sent every few ticks.</li>
+              <li>A client can spawn an object or take ownership of one and predict it at once, while the server decides whether to accept.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="phase phase-now">
           <span class="phase-dot" aria-hidden="true"></span>
           <div class="phase-body">
@@ -177,8 +191,8 @@
             <span class="phase-when">Then</span>
             <span class="phase-t">Features as games need them</span>
             <p class="body">
-              Observer rules that combine several conditions, relay transports such as Epic and Unity Relay,
-              more RPC options, and predicted spawning and ownership. Each one starts when a game needs it.
+              Relay transports such as Epic and Unity Relay, and other features that games ask for.
+              Each one starts when a game needs it.
             </p>
             <span class="status s-plan inline">Planned</span>
           </div>

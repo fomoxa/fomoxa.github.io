@@ -3,7 +3,7 @@
     <p class="eyebrow">Lộ trình · cập nhật tháng 12/2026</p>
     <h1 class="h1">Đã xong gì, và tiếp theo là gì</h1>
     <p class="hero-sub">
-      Specification đã final. Từ đó việc tập trung vào Unity: <code>com.fomoxa.networking</code> 0.11.2 đã phát
+      Specification đã final. Từ đó việc tập trung vào Unity: <code>com.fomoxa.networking</code> 0.12.0 đã phát
       hành, kèm backend physics Rapier, transport Steam, dịch vụ fRPC, server console và template backend cho game.
       Các bước tiếp theo đi theo nhu cầu của game.
     </p>
@@ -158,6 +158,20 @@
           </div>
         </div>
 
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Đã xong · tháng 12/2026</span>
+            <span class="phase-t">Bản 0.12.0: luật observer, tuỳ chọn RPC, thiết lập của state, spawn dự đoán</span>
+            <ul class="card-list">
+              <li>Mỗi network object có thể có danh sách luật observer riêng, và người chơi chỉ thấy object khi mọi luật đồng ý.</li>
+              <li>Tuỳ chọn RPC để bỏ qua owner, chạy cả method ở nơi gọi, hoặc giữ lời gọi cuối cho người chơi thấy object sau đó.</li>
+              <li>State chỉ owner nhận được, như bài trên tay, và state gửi mỗi vài tick.</li>
+              <li>Client có thể spawn object hoặc nhận owner của một object và dự đoán nó ngay, trong khi server quyết định có nhận hay không.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="phase phase-now">
           <span class="phase-dot" aria-hidden="true"></span>
           <div class="phase-body">
@@ -177,8 +191,8 @@
             <span class="phase-when">Sau đó</span>
             <span class="phase-t">Tính năng theo nhu cầu của game</span>
             <p class="body">
-              Luật observer ghép nhiều điều kiện, transport relay như Epic và Unity Relay, thêm tuỳ chọn RPC,
-              spawn và ownership dự đoán. Mỗi việc bắt đầu khi có game cần.
+              Transport relay như Epic và Unity Relay, và những tính năng khác mà game cần.
+              Mỗi việc bắt đầu khi có game cần.
             </p>
             <span class="status s-plan inline">Dự kiến</span>
           </div>
