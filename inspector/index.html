@@ -157,7 +157,7 @@
             <tr><td class="vid">f32 · f64</td><td class="vout">3.14 · -0.0 · Infinity · NaN · 0x7FC00001</td><td class="vin">A <code>0x…</code> value is the raw IEEE 754 bit pattern, so NaN payloads survive.</td></tr>
             <tr><td class="vid">String</td><td class="vout">"Xin chào" · "&#92;u4E2D"</td><td class="vin">Encoded as UTF-8. Lone surrogates are rejected.</td></tr>
             <tr><td class="vid">Bytes</td><td class="vout">"FF FE" · [255, 254]</td><td class="vin">Hex text or a list of 0-255.</td></tr>
-            <tr><td class="vid">Array&lt;T&gt;</td><td class="vout">[1, 2, 3] · [[1, 2], []]</td><td class="vin">Any element type, nested arrays included.</td></tr>
+            <tr><td class="vid">Array&lt;T&gt;</td><td class="vout">[1, 2, 3] · [[1, 2], []]</td><td class="vin">Any element type that takes at least one byte, nested arrays included.</td></tr>
             <tr><td class="vid">enum</td><td class="vout">Walk · PlayerState::Walk · 1</td><td class="vin"><code>enum E { A = 0, B }</code>. Undefined values are rejected (N-040).</td></tr>
             <tr><td class="vid">model</td><td class="vout">{ id: 42, name: "Sword" } · [42, "Sword"]</td><td class="vin"><code>model M { id: u32; name: String }</code>. Every field is required: Fomoxa has no defaults.</td></tr>
           </tbody>
@@ -179,7 +179,7 @@
     <span>Created by <strong>Ha Duy Thang</strong></span>
   </div>
   <p class="foot-copy">
-    Specification v1.1.0 · Final · Copyright © 2026 Ha Duy Thang ·
+    Specification v1.1.1 · Final · Copyright © 2026 Ha Duy Thang ·
     Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   </p>
   <p class="foot-copy foot-legal">

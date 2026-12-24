@@ -216,7 +216,7 @@ struct Telemetry
           <ul class="card-list">
             <li><code>.fomoxa/schema.json</code> mô tả mọi model độc lập với ngôn ngữ, công cụ đọc được ngay.</li>
             <li><code>fomoxa-inspect</code> và <a href="/vi/inspector/">byte inspector</a> decode bất kỳ payload nào theo một schema.</li>
-            <li>Quy tắc version skew cho biết chính xác bản ghi cũ nào vẫn decode được: những bản chỉ khác ở các field cuối.</li>
+            <li>Quy tắc version skew cho biết chính xác bản ghi cũ nào vẫn decode được: những bản mà Model ngoài cùng chỉ khác ở các field cuối.</li>
             <li>Một bản ghi cho cùng hash dù engine nào ghi ra, nên file có thể khử trùng lặp và kiểm chứng.</li>
           </ul>
         </div>
@@ -252,7 +252,7 @@ fomoxac compat --base replays/v3/schema.json</pre>
     <span>Tác giả <strong>Hà Duy Thắng</strong></span>
   </div>
   <p class="foot-copy">
-    Specification v1.1.0 · Final · Copyright © 2026 Ha Duy Thang ·
+    Specification v1.1.1 · Final · Copyright © 2026 Ha Duy Thang ·
     Cấp phép theo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   </p>
   <p class="foot-copy foot-legal">

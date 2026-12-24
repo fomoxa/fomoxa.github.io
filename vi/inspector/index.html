@@ -157,7 +157,7 @@
             <tr><td class="vid">f32 · f64</td><td class="vout">3.14 · -0.0 · Infinity · NaN · 0x7FC00001</td><td class="vin">Giá trị <code>0x…</code> là bit pattern IEEE 754 thô, nên payload của NaN được giữ nguyên.</td></tr>
             <tr><td class="vid">String</td><td class="vout">"Xin chào" · "&#92;u4E2D"</td><td class="vin">Encode thành UTF-8. Surrogate lẻ bị từ chối.</td></tr>
             <tr><td class="vid">Bytes</td><td class="vout">"FF FE" · [255, 254]</td><td class="vin">Chuỗi hex hoặc danh sách 0-255.</td></tr>
-            <tr><td class="vid">Array&lt;T&gt;</td><td class="vout">[1, 2, 3] · [[1, 2], []]</td><td class="vin">Phần tử kiểu gì cũng được, kể cả array lồng nhau.</td></tr>
+            <tr><td class="vid">Array&lt;T&gt;</td><td class="vout">[1, 2, 3] · [[1, 2], []]</td><td class="vin">Phần tử kiểu gì cũng được miễn chiếm ít nhất một byte, kể cả array lồng nhau.</td></tr>
             <tr><td class="vid">enum</td><td class="vout">Walk · PlayerState::Walk · 1</td><td class="vin"><code>enum E { A = 0, B }</code>. Giá trị không được định nghĩa bị từ chối (N-040).</td></tr>
             <tr><td class="vid">model</td><td class="vout">{ id: 42, name: "Sword" } · [42, "Sword"]</td><td class="vin"><code>model M { id: u32; name: String }</code>. Mọi field đều bắt buộc: Fomoxa không có giá trị mặc định.</td></tr>
           </tbody>
@@ -179,7 +179,7 @@
     <span>Tác giả <strong>Hà Duy Thắng</strong></span>
   </div>
   <p class="foot-copy">
-    Specification v1.1.0 · Final · Copyright © 2026 Ha Duy Thang ·
+    Specification v1.1.1 · Final · Copyright © 2026 Ha Duy Thang ·
     Cấp phép theo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   </p>
   <p class="foot-copy foot-legal">

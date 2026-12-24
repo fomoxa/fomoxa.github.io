@@ -51,7 +51,7 @@
     <p class="eyebrow">Roadmap · updated December 2026</p>
     <h1 class="h1">What is done, and what comes next</h1>
     <p class="hero-sub">
-      The specification is final. The work since then has been on Unity: <code>com.fomoxa.networking</code> 0.12.0
+      The specification is final. The work since then has been on Unity: <code>com.fomoxa.networking</code> 0.12.1
       is out with a Rapier physics backend, a Steam transport, fRPC services, a console server and a game backend template.
       What comes next follows what games need.
     </p>
@@ -70,9 +70,9 @@
             <span class="phase-when">Done · 2026</span>
             <span class="phase-t">Specification and foundations</span>
             <ul class="card-list">
-              <li>RFC-0001, RFC-0002 and RFC-0003 at v1.1.0, Final, in English and Vietnamese.</li>
-              <li>Version skew rules: fields appended or removed at the end of a Model (RFC-0002 §9.1).</li>
-              <li><code>fomoxac</code>, now 0.2.3: codecs for Rust, Go, C#, C, C++, TypeScript and JavaScript, plus <code>compat</code>, <code>ci</code>, <code>--watch</code> and <code>fomoxa-inspect</code>.</li>
+              <li>RFC-0001, RFC-0002 and RFC-0003, now at v1.1.1, Final, in English and Vietnamese.</li>
+              <li>Version skew rules: fields appended or removed at the end of the outermost Model (RFC-0002 §9.1).</li>
+              <li><code>fomoxac</code>, now 0.2.4: codecs for Rust, Go, C#, C, C++, TypeScript and JavaScript, plus <code>compat</code>, <code>ci</code>, <code>--watch</code> and <code>fomoxa-inspect</code>.</li>
               <li>Sample runtimes: <code>fomoxa-net</code> (Rust), <code>Fomoxa.Net</code> (C#), Go, C/C++ and <code>@fomoxa/net</code> (Node.js).</li>
               <li>The implementation guide, the cross-language <code>interop</code> suite, and <code>fomoxa.unity</code> codecs for Unity types.</li>
               <li><code>fomoxa-example-game</code>: Unity and Go clients against a Rust server, with a benchmark.</li>
@@ -220,6 +220,19 @@
           </div>
         </div>
 
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Done · December 2026</span>
+            <span class="phase-t">RFC 1.1.1, fomoxac 0.2.4 and release 0.12.1: stricter decoding</span>
+            <ul class="card-list">
+              <li>The specification now says that only the outermost Model evolves, limits nesting to 64 levels and checks array counts against the bytes that remain. The bytes of valid messages did not change.</li>
+              <li><code>fomoxac</code> 0.2.4 generates decoders that follow these rules. Before, a message of a few bytes could make a decoder allocate a very large array.</li>
+              <li><code>com.fomoxa.networking</code> 0.12.1 and its companion packages ship with the new generator. <a href="https://github.com/fomoxa/unity-docs/blob/main/release-notes.md#0121">Update public servers</a>.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="phase phase-now">
           <span class="phase-dot" aria-hidden="true"></span>
           <div class="phase-body">
@@ -295,7 +308,7 @@
     <span>Created by <strong>Ha Duy Thang</strong></span>
   </div>
   <p class="foot-copy">
-    Specification v1.1.0 · Final · Copyright © 2026 Ha Duy Thang ·
+    Specification v1.1.1 · Final · Copyright © 2026 Ha Duy Thang ·
     Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   </p>
   <p class="foot-copy foot-legal">

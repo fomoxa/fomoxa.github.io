@@ -79,7 +79,7 @@
         <div class="card">
           <span class="card-k">Things to know</span>
           <ul class="card-list neg">
-            <li>Client and server ship from the same schema. Only fields appended at the end survive a rolling update.</li>
+            <li>Client and server ship from the same schema. Only fields appended at the end of a message survive a rolling update.</li>
             <li>A client decoding with an outdated schema gets wrong values, not an error. The runtimes' schema handshake exists to stop that at connect time.</li>
             <li>Fomoxa does not do prediction, interpolation or delta compression. Those stay in your netcode.</li>
           </ul>
@@ -216,7 +216,7 @@ struct Telemetry
           <ul class="card-list">
             <li><code>.fomoxa/schema.json</code> is a language-neutral description of every model, ready for tools to read.</li>
             <li><code>fomoxa-inspect</code> and the <a href="/inspector/">byte inspector</a> decode any payload against a schema.</li>
-            <li>Version skew rules say exactly which old recordings still decode: those that differ only by fields at the end.</li>
+            <li>Version skew rules say exactly which old recordings still decode: those whose outermost Model differs only by fields at the end.</li>
             <li>A recording hashes the same no matter which engine wrote it, so files can be deduplicated and verified.</li>
           </ul>
         </div>
@@ -252,7 +252,7 @@ fomoxac compat --base replays/v3/schema.json</pre>
     <span>Created by <strong>Ha Duy Thang</strong></span>
   </div>
   <p class="foot-copy">
-    Specification v1.1.0 · Final · Copyright © 2026 Ha Duy Thang ·
+    Specification v1.1.1 · Final · Copyright © 2026 Ha Duy Thang ·
     Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   </p>
   <p class="foot-copy foot-legal">

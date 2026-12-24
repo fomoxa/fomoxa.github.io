@@ -49,7 +49,7 @@
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
   <div class="hero-in">
-    <p class="eyebrow">Wire format specification · v1.1.0 · Final</p>
+    <p class="eyebrow">Wire format specification · v1.1.1 · Final</p>
 
     <h1 class="h1">Fomoxa Protocol</h1>
 
@@ -275,7 +275,8 @@
             <h4>Schema evolution only at the end</h4>
             <p>
               Position is the only field identifier. Append or remove a field at the
-              end of a Model and the wire holds (Version skew, RFC-0002 §9.1).
+              end of the outermost Model and the wire holds (Version skew, RFC-0002 §9.1).
+              A Model nested in a field or an array has to match on both sides.
               Inserting a field in the middle, reordering fields, changing a field's type: breaking change.
             </p>
           </div>
@@ -286,7 +287,7 @@
             <h4>Compatibility only at the trailing edge</h4>
             <p>
               An old client reads a new server's message only when the sole change is a
-              field appended at the end. The extra bytes are discarded (Version skew, RFC-0002 §9.1).
+              field appended at the end of the message. The extra bytes are discarded (Version skew, RFC-0002 §9.1).
               A field inserted or changed in the middle is a hard break, and both ends
               must deploy together.
             </p>
@@ -477,8 +478,8 @@ Jump → <span class="by">[03 00 00 00]</span>
       <div class="stack">
         <h3 class="h3">Version skew</h3>
         <p class="lede">
-          The writer and the reader may run two different versions of the same Model. One condition:
-          the only difference is a field appended or removed at the end.
+          The writer and the reader may run two different versions of the outermost Model, the one the
+          whole message represents. One condition: the only difference is fields appended or removed at the end.
         </p>
 <pre class="wf-b">model ItemV1 { id: u32 }
 model ItemV2 { id: u32; name: String }
@@ -497,6 +498,11 @@ written ItemV2, read ItemV2, truncated mid-field
         <p class="wf-n">
           The stopping rule is “does the shortfall or surplus fall exactly on a field boundary?”, not “is data missing?”. Inserting a field mid-Model, reordering fields, changing a
           field's type: still a breaking change. See RFC-0002 §9.1.
+        </p>
+        <p class="wf-n">
+          A nested Model does not evolve, not even at its end. It carries no length, so the decoder cannot tell
+          a missing field from the bytes that follow. Both sides need the same field list for every nested Model,
+          and should confirm it before decoding, for example in a handshake.
         </p>
       </div>
 
@@ -708,11 +714,13 @@ model GameMessage {
             <tbody>
               <tr><td class="vid">V-001</td><td class="vin"><code>ItemV1{ id: u32 }</code></td><td class="vin"><code>ItemV2{ id: u32; name: String }</code></td><td class="vout">2A 00 00 00</td><td class="vin"><span class="tick">✓</span> not rejected · <code>name</code> has no data</td></tr>
               <tr><td class="vid">V-002</td><td class="vin"><code>ItemV2{ id: u32; name: String }</code></td><td class="vin"><code>ItemV1{ id: u32 }</code></td><td class="vout">2A 00 00 00 05 00 00 00 53 77 6F 72 64</td><td class="vin"><span class="tick">✓</span> not rejected · 9 leftover bytes discarded</td></tr>
+              <tr><td class="vid">V-003</td><td class="vin"><code>BodyV1{ pos: Vector3 }</code></td><td class="vin"><code>Body{ pos: Vector3; hp: u32 }</code></td><td class="vout">00 00 C0 3F 00 00 20 40 00 00 60 40</td><td class="vin"><span class="tick">✓</span> not rejected · <code>hp</code> has no data</td></tr>
             </tbody>
           </table>
         </div>
         <p class="tv-note">
-          Valid only when the shortfall or surplus lands exactly on a field boundary.
+          Valid only when the shortfall or surplus lands exactly on a field boundary of the outermost Model.
+          N-050 below stops on a field boundary of the nested <code>pos</code>, so it MUST be rejected.
           Compare with N-022 below: bytes go missing mid-field, and it MUST still be rejected. Treating
           every missing or extra byte as version skew, even mid-field, is the most common conformance
           bug when adding this support (RFC-0002 §9.1).
@@ -733,12 +741,16 @@ model GameMessage {
               <tr><td class="vid">N-023</td><td class="vout"><code>String</code> · 64 00 00 00 41 6C 69 63 65</td><td class="vin"><span class="rej">reject</span> · length 100, 5 bytes remain</td></tr>
               <tr><td class="vid">N-030</td><td class="vout"><code>Array&lt;u32&gt;</code> · 03 00 00 00 01 00 00 00</td><td class="vin"><span class="rej">reject</span> · count 3, one element</td></tr>
               <tr><td class="vid">N-031</td><td class="vout"><code>Array&lt;u32&gt;</code> · FF FF FF FF</td><td class="vin"><span class="rej">reject</span> · before allocating</td></tr>
+              <tr><td class="vid">N-034</td><td class="vout"><code>Array&lt;ItemV1&gt;</code> · 40 42 0F 00</td><td class="vin"><span class="rej">reject</span> · count 1000000, no bytes remain</td></tr>
               <tr><td class="vid">N-040</td><td class="vout"><code>enum{0,1}</code> · 63 00 00 00</td><td class="vin"><span class="rej">reject</span> · value 99 undefined</td></tr>
+              <tr><td class="vid">N-050</td><td class="vout"><code>Body</code> · 00 00 C0 3F 00 00 20 40</td><td class="vin"><span class="rej">reject</span> · bytes run out inside <code>pos</code></td></tr>
+              <tr><td class="vid">N-051</td><td class="vout"><code>Array&lt;ItemV2&gt;</code> · 01 00 00 00 2A 00 00 00</td><td class="vin"><span class="rej">reject</span> · the element has no <code>name</code></td></tr>
+              <tr><td class="vid">N-052</td><td class="vout"><code>Node{ children: Array&lt;Node&gt; }</code> · 01 00 00 00 × 65, 00 00 00 00</td><td class="vin"><span class="rej">reject</span> · nested deeper than 64 levels</td></tr>
             </tbody>
           </table>
         </div>
         <p class="tv-note">
-          Rejection is MUST; the error name is only SHOULD. N-023 and N-031 check whether the length
+          Rejection is MUST; the error name is only SHOULD. N-023, N-031 and N-034 check whether the length
           is validated <em>before</em> allocating. Crashing and catching the exception
           does not count as a pass.
         </p>
@@ -823,7 +835,7 @@ model GameMessage {
         <a class="tool" href="/ecosystem/">
           <span class="tool-t">fomoxac</span>
           <span class="tool-d">Reads annotated types in seven languages, emits codecs. One of many valid ways to satisfy RFC-0002.</span>
-          <span class="status s-ok">Stable · 0.2.3</span>
+          <span class="status s-ok">Stable · 0.2.4</span>
         </a>
         <a class="tool" href="https://github.com/fomoxa/implementation-guide">
           <span class="tool-t">Implementation guide</span>
@@ -903,7 +915,7 @@ model GameMessage {
     <span>Created by <strong>Ha Duy Thang</strong></span>
   </div>
   <p class="foot-copy">
-    Specification v1.1.0 · Final · Copyright © 2026 Ha Duy Thang ·
+    Specification v1.1.1 · Final · Copyright © 2026 Ha Duy Thang ·
     Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   </p>
   <p class="foot-copy foot-legal">

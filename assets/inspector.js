@@ -16,6 +16,7 @@
   };
 
   var MAX_OUTPUT = 1 << 20;
+  var MAX_DEPTH = 64;
 
   function WireError(code, message, detail) {
     var err = new Error(message);
@@ -81,6 +82,9 @@
       });
     });
     checkCycles(schema);
+    Object.keys(schema.models).forEach(function (name) {
+      schema.models[name].fields.forEach(function (field) { checkElements(field.type, schema); });
+    });
     return schema;
   }
 
@@ -98,6 +102,26 @@
       state[name] = 2;
     }
     Object.keys(schema.models).forEach(function (name) { visit(name, []); });
+  }
+
+  function checkElements(type, schema) {
+    if (type.k !== 'array') { return; }
+    if (minSize(type.of, schema) === 0) {
+      throw WireError('Schema', typeName(type) + ': an array element must take at least 1 byte', { vector: 'N-035' });
+    }
+    checkElements(type.of, schema);
+  }
+
+  function parseRootType(text, schema) {
+    var type = parseType(text, schema);
+    if (schema) { checkElements(type, schema); }
+    return type;
+  }
+
+  function checkDepth(depth, path, detail) {
+    if (depth > MAX_DEPTH) {
+      throw WireError('TooDeep', path.slice(0, 40) + '…: models are nested deeper than ' + MAX_DEPTH + ' levels', detail);
+    }
   }
 
   function parseType(text, schema) {
@@ -402,7 +426,7 @@
     return s.length > 40 ? s.slice(0, 40) + '…' : s;
   }
 
-  function encodeNode(type, node, path, out, schema) {
+  function encodeNode(type, node, path, out, schema, depth) {
     var opts = out.opts;
     switch (type.k) {
       case 'prim': {
@@ -467,7 +491,7 @@
         var at = out.push([0, 0, 0, 0], countSeg);
         var before = out.bytes.length;
         node.items.forEach(function (item, idx) {
-          encodeNode(type.of, item, path + '[' + idx + ']', out, schema);
+          encodeNode(type.of, item, path + '[' + idx + ']', out, schema, depth);
         });
         var n = opts.arrayBytes ? out.bytes.length - before : node.items.length;
         if (opts.arrayBytes) { countSeg.text = n + ' bytes'; }
@@ -476,6 +500,7 @@
         return;
       }
       case 'model': {
+        checkDepth(depth, path, { vector: 'N-052' });
         var model = schema.models[type.name];
         var byName = {};
         if (node.t === 'obj') {
@@ -514,7 +539,7 @@
             var pad = (al - ((out.bytes.length - base) % al)) % al;
             if (pad) { out.push(new Array(pad).fill(0), { path: (path ? path + '.' : '') + '(padding)', f: 'pad', type: 'pad', text: pad + ' bytes of padding' }); }
           }
-          encodeNode(f.type, byName[f.name], path ? path + '.' + f.name : f.name, out, schema);
+          encodeNode(f.type, byName[f.name], path ? path + '.' + f.name : f.name, out, schema, depth + 1);
         });
         if (opts.memLayout) {
           var tail = (maxAlign - ((out.bytes.length - base) % maxAlign)) % maxAlign;
@@ -528,7 +553,7 @@
   function encode(schema, type, value, opts) {
     var out = new Out(opts);
     var node = typeof value === 'string' ? parseValue(value) : value;
-    encodeNode(type, node, type.k === 'model' ? '' : 'value', out, schema);
+    encodeNode(type, node, type.k === 'model' ? '' : 'value', out, schema, type.k === 'model' ? 0 : 1);
     return { bytes: out.bytes, segs: out.segs };
   }
 
@@ -572,7 +597,7 @@
     return JSON.stringify(s);
   }
 
-  function decodeNode(type, r, path, schema, strict) {
+  function decodeNode(type, r, path, schema, depth) {
     var start = r.pos;
     switch (type.k) {
       case 'prim': {
@@ -635,26 +660,27 @@
         var need = count * minSize(type.of, schema);
         var left = r.b.length - r.pos;
         if (need > left) {
-          throw WireError('UnexpectedEof', path + ': count ' + count + ' needs at least ' + need + ' bytes, only ' + left + ' remain - rejected before allocating', { at: start, vector: 'N-030 / N-031' });
+          throw WireError('UnexpectedEof', path + ': count ' + count + ' needs at least ' + need + ' bytes, only ' + left + ' remain - rejected before allocating', { at: start, vector: type.of.k === 'model' ? 'N-032 / N-034' : 'N-030 / N-031' });
         }
         var items = [];
         for (var k = 0; k < count; k++) {
-          items.push(decodeNode(type.of, r, path + '[' + k + ']', schema, true));
+          items.push(decodeNode(type.of, r, path + '[' + k + ']', schema, depth));
         }
         return '[' + items.join(', ') + ']';
       }
       case 'model': {
+        checkDepth(depth, path, { at: start, vector: 'N-052' });
         var model = schema.models[type.name];
         var parts = [];
         var absent = false;
         model.fields.forEach(function (f) {
           var fp = path ? path + '.' + f.name : f.name;
-          if (!absent && !strict && r.pos === r.b.length) { absent = true; }
+          if (!absent && depth === 0 && r.pos === r.b.length) { absent = true; }
           if (absent) {
             r.absent.push(fp);
             parts.push(f.name + ': ' + zeroValue(f.type, schema));
           } else {
-            parts.push(f.name + ': ' + decodeNode(f.type, r, fp, schema, strict));
+            parts.push(f.name + ': ' + decodeNode(f.type, r, fp, schema, depth + 1));
           }
         });
         return '{ ' + parts.join(', ') + ' }';
@@ -682,7 +708,7 @@
     r.absent = [];
     var result = { segs: r.segs, absent: r.absent, trailing: 0, value: null, error: null };
     try {
-      result.value = decodeNode(type, r, type.k === 'model' ? '' : 'value', schema, false);
+      result.value = decodeNode(type, r, type.k === 'model' ? '' : 'value', schema, type.k === 'model' ? 0 : 1);
       result.trailing = bytes.length - r.pos;
       result.consumed = r.pos;
     } catch (e) {
@@ -716,7 +742,7 @@
 
   var api = {
     parseSchema: parseSchema,
-    parseType: parseType,
+    parseType: parseRootType,
     parseValue: parseValue,
     typeName: typeName,
     encode: encode,

@@ -49,7 +49,7 @@
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
   <div class="hero-in">
-    <p class="eyebrow">Wire format specification · v1.1.0 · Final</p>
+    <p class="eyebrow">Wire format specification · v1.1.1 · Final</p>
 
     <h1 class="h1">Fomoxa Protocol</h1>
 
@@ -275,7 +275,8 @@
             <h4>Schema evolution chỉ ở cuối</h4>
             <p>
               Vị trí là định danh field duy nhất. Thêm hoặc bớt một field ở
-              cuối Model thì không phá wire (Version skew, RFC-0002 §9.1).
+              cuối Model ngoài cùng thì không phá wire (Version skew, RFC-0002 §9.1).
+              Model lồng trong một field hay một array phải giống nhau ở cả hai bên.
               Chèn field vào giữa, đổi thứ tự field, đổi type của field: breaking change.
             </p>
           </div>
@@ -286,7 +287,7 @@
             <h4>Compatibility chỉ ở phần đuôi</h4>
             <p>
               Client cũ đọc được message của server mới khi thay đổi duy nhất là một field
-              thêm ở cuối. Byte thừa bị bỏ qua (Version skew, RFC-0002 §9.1). Một field bị chèn hoặc
+              thêm ở cuối message. Byte thừa bị bỏ qua (Version skew, RFC-0002 §9.1). Một field bị chèn hoặc
               đổi ở giữa thì breaking hoàn toàn, và hai đầu phải deploy cùng nhau.
             </p>
           </div>
@@ -475,8 +476,8 @@ Jump → <span class="by">[03 00 00 00]</span>
       <div class="stack">
         <h3 class="h3">Version skew</h3>
         <p class="lede">
-          Writer và reader có thể chạy hai phiên bản khác nhau của cùng một Model. Điều kiện: khác
-          biệt duy nhất là một field thêm hoặc bớt ngay ở cuối.
+          Writer và reader có thể chạy hai phiên bản khác nhau của Model ngoài cùng, tức Model mà cả
+          message biểu diễn. Điều kiện: khác biệt duy nhất là các field thêm hoặc bớt ngay ở cuối.
         </p>
 <pre class="wf-b">model ItemV1 { id: u32 }
 model ItemV2 { id: u32; name: String }
@@ -495,6 +496,11 @@ ghi bằng ItemV2, đọc bằng ItemV2, bị cắt giữa field
         <p class="wf-n">
           Quy tắc dừng là “phần thiếu hay dư có rơi đúng ranh giới field không?”, chứ không phải “có thiếu dữ liệu không?”. Chèn field vào giữa Model, đổi thứ tự field, đổi type của
           field: vẫn breaking change. Xem RFC-0002 §9.1.
+        </p>
+        <p class="wf-n">
+          Model lồng không được tiến hoá, kể cả ở cuối của nó. Nó không mang độ dài, nên decoder không phân biệt
+          được field bị thiếu với các byte đi sau. Hai bên phải có cùng danh sách field cho mọi Model lồng,
+          và nên xác nhận điều đó trước khi decode, ví dụ lúc handshake.
         </p>
       </div>
 
@@ -706,11 +712,13 @@ model GameMessage {
             <tbody>
               <tr><td class="vid">V-001</td><td class="vin"><code>ItemV1{ id: u32 }</code></td><td class="vin"><code>ItemV2{ id: u32; name: String }</code></td><td class="vout">2A 00 00 00</td><td class="vin"><span class="tick">✓</span> không bị từ chối · <code>name</code> không có dữ liệu</td></tr>
               <tr><td class="vid">V-002</td><td class="vin"><code>ItemV2{ id: u32; name: String }</code></td><td class="vin"><code>ItemV1{ id: u32 }</code></td><td class="vout">2A 00 00 00 05 00 00 00 53 77 6F 72 64</td><td class="vin"><span class="tick">✓</span> không bị từ chối · 9 byte dư bị bỏ qua</td></tr>
+              <tr><td class="vid">V-003</td><td class="vin"><code>BodyV1{ pos: Vector3 }</code></td><td class="vin"><code>Body{ pos: Vector3; hp: u32 }</code></td><td class="vout">00 00 C0 3F 00 00 20 40 00 00 60 40</td><td class="vin"><span class="tick">✓</span> không bị từ chối · <code>hp</code> không có dữ liệu</td></tr>
             </tbody>
           </table>
         </div>
         <p class="tv-note">
-          Chỉ hợp lệ khi phần thiếu hay dư rơi đúng ranh giới field. So với N-022 bên
+          Chỉ hợp lệ khi phần thiếu hay dư rơi đúng ranh giới field của Model ngoài cùng. N-050 bên dưới
+          dừng ở ranh giới field của <code>pos</code>, một Model lồng, nên MUST bị từ chối. So với N-022 bên
           dưới: thiếu byte ngay giữa field, MUST bị từ chối. Coi mọi byte thiếu hay dư là version skew,
           kể cả giữa field, là lỗi conformance phổ biến nhất khi thêm hỗ trợ này (RFC-0002 §9.1).
         </p>
@@ -730,12 +738,16 @@ model GameMessage {
               <tr><td class="vid">N-023</td><td class="vout"><code>String</code> · 64 00 00 00 41 6C 69 63 65</td><td class="vin"><span class="rej">từ chối</span> · độ dài 100, còn 5 byte</td></tr>
               <tr><td class="vid">N-030</td><td class="vout"><code>Array&lt;u32&gt;</code> · 03 00 00 00 01 00 00 00</td><td class="vin"><span class="rej">từ chối</span> · số lượng 3, có một phần tử</td></tr>
               <tr><td class="vid">N-031</td><td class="vout"><code>Array&lt;u32&gt;</code> · FF FF FF FF</td><td class="vin"><span class="rej">từ chối</span> · trước khi cấp phát</td></tr>
+              <tr><td class="vid">N-034</td><td class="vout"><code>Array&lt;ItemV1&gt;</code> · 40 42 0F 00</td><td class="vin"><span class="rej">từ chối</span> · số lượng 1000000, không còn byte nào</td></tr>
               <tr><td class="vid">N-040</td><td class="vout"><code>enum{0,1}</code> · 63 00 00 00</td><td class="vin"><span class="rej">từ chối</span> · giá trị 99 không định nghĩa</td></tr>
+              <tr><td class="vid">N-050</td><td class="vout"><code>Body</code> · 00 00 C0 3F 00 00 20 40</td><td class="vin"><span class="rej">từ chối</span> · hết byte bên trong <code>pos</code></td></tr>
+              <tr><td class="vid">N-051</td><td class="vout"><code>Array&lt;ItemV2&gt;</code> · 01 00 00 00 2A 00 00 00</td><td class="vin"><span class="rej">từ chối</span> · phần tử không có <code>name</code></td></tr>
+              <tr><td class="vid">N-052</td><td class="vout"><code>Node{ children: Array&lt;Node&gt; }</code> · 01 00 00 00 × 65, 00 00 00 00</td><td class="vin"><span class="rej">từ chối</span> · lồng sâu hơn 64 tầng</td></tr>
             </tbody>
           </table>
         </div>
         <p class="tv-note">
-          Từ chối là MUST; tên lỗi chỉ là SHOULD. N-023 và N-031 kiểm tra độ dài có được
+          Từ chối là MUST; tên lỗi chỉ là SHOULD. N-023, N-031 và N-034 kiểm tra độ dài có được
           kiểm tra <em>trước khi</em> cấp phát hay không. Crash rồi bắt exception không
           tính là pass.
         </p>
@@ -820,7 +832,7 @@ model GameMessage {
         <a class="tool" href="/vi/ecosystem/">
           <span class="tool-t">fomoxac</span>
           <span class="tool-d">Đọc type có annotation ở bảy ngôn ngữ, sinh ra codec. Một trong nhiều cách hợp lệ để thoả RFC-0002.</span>
-          <span class="status s-ok">Ổn định · 0.2.3</span>
+          <span class="status s-ok">Ổn định · 0.2.4</span>
         </a>
         <a class="tool" href="https://github.com/fomoxa/implementation-guide/blob/main/vi/README.md">
           <span class="tool-t">Implementation guide</span>
@@ -900,7 +912,7 @@ model GameMessage {
     <span>Tác giả <strong>Hà Duy Thắng</strong></span>
   </div>
   <p class="foot-copy">
-    Specification v1.1.0 · Final · Copyright © 2026 Ha Duy Thang ·
+    Specification v1.1.1 · Final · Copyright © 2026 Ha Duy Thang ·
     Cấp phép theo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   </p>
   <p class="foot-copy foot-legal">

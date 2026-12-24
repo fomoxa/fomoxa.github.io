@@ -51,7 +51,7 @@
     <p class="eyebrow">Lộ trình · cập nhật tháng 12/2026</p>
     <h1 class="h1">Đã xong gì, và tiếp theo là gì</h1>
     <p class="hero-sub">
-      Specification đã final. Từ đó việc tập trung vào Unity: <code>com.fomoxa.networking</code> 0.12.0 đã phát
+      Specification đã final. Từ đó việc tập trung vào Unity: <code>com.fomoxa.networking</code> 0.12.1 đã phát
       hành, kèm backend physics Rapier, transport Steam, dịch vụ fRPC, server console và template backend cho game.
       Các bước tiếp theo đi theo nhu cầu của game.
     </p>
@@ -70,9 +70,9 @@
             <span class="phase-when">Đã xong · 2026</span>
             <span class="phase-t">Specification và nền tảng</span>
             <ul class="card-list">
-              <li>RFC-0001, RFC-0002 và RFC-0003 ở v1.1.0, Final, bằng tiếng Anh và tiếng Việt.</li>
-              <li>Quy tắc version skew: field thêm hoặc bỏ ở cuối Model (RFC-0002 §9.1).</li>
-              <li><code>fomoxac</code>, nay là 0.2.3: codec cho Rust, Go, C#, C, C++, TypeScript và JavaScript, cùng <code>compat</code>, <code>ci</code>, <code>--watch</code> và <code>fomoxa-inspect</code>.</li>
+              <li>RFC-0001, RFC-0002 và RFC-0003, nay ở v1.1.1, Final, bằng tiếng Anh và tiếng Việt.</li>
+              <li>Quy tắc version skew: field thêm hoặc bỏ ở cuối Model ngoài cùng (RFC-0002 §9.1).</li>
+              <li><code>fomoxac</code>, nay là 0.2.4: codec cho Rust, Go, C#, C, C++, TypeScript và JavaScript, cùng <code>compat</code>, <code>ci</code>, <code>--watch</code> và <code>fomoxa-inspect</code>.</li>
               <li>Các runtime mẫu: <code>fomoxa-net</code> (Rust), <code>Fomoxa.Net</code> (C#), Go, C/C++ và <code>@fomoxa/net</code> (Node.js).</li>
               <li>Implementation guide, bộ kiểm tra <code>interop</code> đa ngôn ngữ, và codec <code>fomoxa.unity</code> cho các type của Unity.</li>
               <li><code>fomoxa-example-game</code>: client Unity và Go với server Rust, kèm benchmark.</li>
@@ -220,6 +220,19 @@
           </div>
         </div>
 
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Đã xong · tháng 12/2026</span>
+            <span class="phase-t">RFC 1.1.1, fomoxac 0.2.4 và bản 0.12.1: decode chặt hơn</span>
+            <ul class="card-list">
+              <li>Specification nay ghi rõ chỉ Model ngoài cùng được tiến hoá, giới hạn 64 tầng lồng nhau và kiểm số phần tử của array theo số byte còn lại. Byte của message hợp lệ không đổi.</li>
+              <li><code>fomoxac</code> 0.2.4 sinh decoder theo các quy tắc này. Trước đó, một message vài byte có thể khiến decoder cấp phát một array rất lớn.</li>
+              <li><code>com.fomoxa.networking</code> 0.12.1 và các package đi kèm dùng generator mới. <a href="https://github.com/fomoxa/unity-docs/blob/main/vi/release-notes.md#0121">Hãy cập nhật server công khai</a>.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="phase phase-now">
           <span class="phase-dot" aria-hidden="true"></span>
           <div class="phase-body">
@@ -295,7 +308,7 @@
     <span>Tác giả <strong>Hà Duy Thắng</strong></span>
   </div>
   <p class="foot-copy">
-    Specification v1.1.0 · Final · Copyright © 2026 Ha Duy Thang ·
+    Specification v1.1.1 · Final · Copyright © 2026 Ha Duy Thang ·
     Cấp phép theo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   </p>
   <p class="foot-copy foot-legal">

@@ -67,7 +67,7 @@
             </tr>
             <tr>
               <td>Schema evolution</td>
-              <td class="us"><b>Trailing edge only</b>Append or drop fields at the end of a Model. Anything else is a breaking change.</td>
+              <td class="us"><b>Trailing edge only</b>Append or drop fields at the end of the outermost Model. Anything else is a breaking change.</td>
               <td><b>Flexible</b>Add or remove fields anywhere; unknown fields are carried along.</td>
               <td><b>Append, or explicit ids</b>New fields at the end of a table, or anywhere with <code>id</code>. Fields are deprecated, not removed.</td>
               <td><b>Append by ordinal</b>New fields get the next ordinal; old ones stay.</td>
