@@ -8,7 +8,7 @@ FRAG = BUILD / 'pages'
 ORIGIN = 'https://fomoxa.github.io'
 
 NAV = [
-    ('', {'en': 'Protocol', 'vi': 'Protocol'}),
+    ('', {'en': 'Home', 'vi': 'Trang chủ'}),
     ('why', {'en': 'Why', 'vi': 'Vì sao'}),
     ('getting-started', {'en': 'Get started', 'vi': 'Bắt đầu'}),
     ('inspector', {'en': 'Inspector', 'vi': 'Inspector'}),
@@ -20,8 +20,8 @@ NAV = [
 
 PAGES = {
     '': {
-        'en': ('Fomoxa Protocol - Same value, same bytes, in every language', 'Fomoxa is a deterministic binary wire format: one value has exactly one valid encoding, so implementations in Rust, C#, Go, C, C++ and TypeScript agree byte for byte.'),
-        'vi': ('Fomoxa Protocol - Cùng giá trị, cùng byte, ở mọi ngôn ngữ', 'Fomoxa là một binary wire format xác định: mỗi giá trị có đúng một encoding hợp lệ, nên các implementation bằng Rust, C#, Go, C, C++ và TypeScript khớp nhau từng byte.'),
+        'en': ('Fomoxa - Multiplayer for Unity, with or without a Unity server', 'Open-source networking package for Unity whose server also runs as a .NET console app without Unity, built on the Fomoxa protocol, a deterministic binary wire format.'),
+        'vi': ('Fomoxa - Multiplayer cho Unity, server có hoặc không có Unity', 'Package networking mã nguồn mở cho Unity, có server chạy được như ứng dụng console .NET không cần Unity, xây trên giao thức Fomoxa, một binary wire format xác định.'),
     },
     'why': {
         'en': ('Why Fomoxa', 'Why a wire format with no encoder choices, where identical bytes matter, and what the annotation workflow saves and costs compared with an IDL.'),

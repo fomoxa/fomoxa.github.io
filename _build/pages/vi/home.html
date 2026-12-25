@@ -1,9 +1,98 @@
-<!-- ============ HERO ============ -->
+<!-- ============ UNITY HERO ============ -->
 <section class="hero" id="top">
+  <div class="hero-in">
+    <p class="eyebrow">Mã nguồn mở · Apache-2.0 · Unity 6000.5 trở lên</p>
+
+    <h1 class="h1">Multiplayer cho Unity</h1>
+
+    <p class="hero-line">
+      Viết các class mạng một lần.<br>
+      <em>Chạy server có hoặc không có Unity.</em>
+    </p>
+
+    <p class="hero-sub">
+      <code>com.fomoxa.networking</code> là package networking server-authoritative. Server chạy như một dedicated server Unity, hoặc như một ứng dụng console .NET có thể đặt trong container Docker.
+    </p>
+
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://github.com/fomoxa/unity-docs/blob/main/vi/getting-started/installation.md">Cài đặt <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="https://github.com/fomoxa/unity-docs/blob/main/vi/getting-started/tutorial/README.md">Tutorial <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="https://github.com/fomoxa/unity-docs/blob/main/vi/console-server/overview.md">Server console <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="https://github.com/fomoxa/com.fomoxa.networking">GitHub <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UNITY PACKAGE ============ -->
+<section class="band" id="unity">
+  <div class="band-in">
+    <p class="offset">Unity</p>
+    <div class="col stack-lg">
+
+      <div class="stack">
+        <h2 class="h2">Một class, hai loại server</h2>
+        <p class="lede">Class này biên dịch được cả trong project Unity lẫn trong server console. Phần vẽ, âm thanh và input nằm ở một file partial thứ hai mà chỉ Unity biên dịch.</p>
+<pre class="code"><span class="c">// Player.cs, lược các dòng using</span>
+[NetworkStateModel(<span class="s">"PlayerStats"</span>)]
+<span class="k">public sealed partial class</span> Player : NetworkBehaviour
+{
+    [NetworkState(OnChanged = <span class="k">nameof</span>(OnJumpsChanged))]
+    <span class="k">private uint</span> jumps;
+
+    [ServerRpc]
+    <span class="k">private void</span> Jump()
+    {
+        NetworkObject.Position += Vector3.UnitY;
+        jumps++;
+    }
+
+    <span class="k">private void</span> OnJumpsChanged(<span class="k">uint</span> previous, <span class="k">uint</span> current)
+    {
+        Log.Info(<span class="s">$"jumps: {previous} -&gt; {current}"</span>);
+    }
+}</pre>
+      </div>
+
+      <div class="stack">
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><td></td><th scope="col">Dedicated server Unity</th><th scope="col" class="us">Server console .NET</th></tr></thead>
+            <tbody>
+            <tr><td>Code server dùng được</td><td>Mọi API của Unity</td><td class="us">Server API của package, .NET và code của bạn</td></tr>
+            <tr><td>Physics</td><td>Physics của Unity hoặc Rapier</td><td class="us">Rapier</td></tr>
+            <tr><td>Máy chủ cần có</td><td>Bản build server Unity</td><td class="us">.NET 8 runtime (không cần nếu dùng Native AOT)</td></tr>
+            <tr><td>Bộ nhớ khi rảnh, server Red Runner</td><td>150 MiB</td><td class="us">51 MiB, hoặc 19 MiB với Native AOT</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tv-note">Số bộ nhớ là trung vị của 5 lần chạy trên WSL2, không có người chơi kết nối, đo trên một phiên bản trước 0.12.1. Server Unity là bản build Mono.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="/assets/redrunner-two-players.png" width="1280" height="720" loading="lazy" alt="Hai người chơi chạy cạnh nhau trong bản online của Red Runner">
+        <figcaption class="tv-note"><a href="https://github.com/fomoxa/RedRunner">Red Runner</a>, game platformer một người chơi được chuyển sang chơi online. Server của game chạy có hoặc không có Unity.</figcaption>
+      </figure>
+
+      <div class="stack">
+        <h3 class="h3">Thử server console không cần Unity</h3>
+        <p class="body">Với .NET 8 SDK, các lệnh này khởi động bốn game server rồi cho một bot vào chơi qua UDP mã hóa:</p>
+<pre class="code">git clone https://github.com/fomoxa/fomoxa-infra-demo.git
+cd fomoxa-infra-demo
+./scripts/run-mock-cluster.sh --bot-test</pre>
+        <p class="body">Trên Windows, thay dòng cuối bằng <code>powershell -ExecutionPolicy Bypass -File scripts\run-mock-cluster.ps1 --bot-test</code>.</p>
+      </div>
+
+      <p class="body">Package được xây trên giao thức Fomoxa, mô tả ở phần dưới. Trang <a href="/vi/ecosystem/#unity">hệ sinh thái</a> liệt kê các package khác cho Unity, trong đó có physics Rapier và transport Steam.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="protocol">
   <div class="hero-in">
     <p class="eyebrow">Wire format specification · v1.1.1 · Final</p>
 
-    <h1 class="h1">Fomoxa Protocol</h1>
+    <h2 class="h1">Fomoxa Protocol</h2>
 
     <p class="hero-line">
       Cùng giá trị. Cùng byte.<br>

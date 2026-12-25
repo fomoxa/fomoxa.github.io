@@ -1150,6 +1150,9 @@
   .cmp .src { font-size: .75rem; color: var(--ink-3); }
   .cmp .src a { color: inherit; }
 
+  .shot { margin: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+  .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; }
+
   .bytes-vs { display: grid; gap: var(--s-3); }
   @media (min-width: 860px) { .bytes-vs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .bytes-vs .code { height: 100%; }

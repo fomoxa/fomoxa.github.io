@@ -1,9 +1,98 @@
-<!-- ============ HERO ============ -->
+<!-- ============ UNITY HERO ============ -->
 <section class="hero" id="top">
+  <div class="hero-in">
+    <p class="eyebrow">Open source · Apache-2.0 · Unity 6000.5 or later</p>
+
+    <h1 class="h1">Multiplayer for Unity</h1>
+
+    <p class="hero-line">
+      Write your networked classes once.<br>
+      <em>Run the server with or without Unity.</em>
+    </p>
+
+    <p class="hero-sub">
+      <code>com.fomoxa.networking</code> is a server-authoritative networking package. The server runs as a Unity dedicated server, or as a .NET console app that you can put in a Docker container.
+    </p>
+
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://github.com/fomoxa/unity-docs/blob/main/getting-started/installation.md">Install <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="https://github.com/fomoxa/unity-docs/blob/main/getting-started/tutorial/README.md">Tutorial <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="https://github.com/fomoxa/unity-docs/blob/main/console-server/overview.md">Console server <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="https://github.com/fomoxa/com.fomoxa.networking">GitHub <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UNITY PACKAGE ============ -->
+<section class="band" id="unity">
+  <div class="band-in">
+    <p class="offset">Unity</p>
+    <div class="col stack-lg">
+
+      <div class="stack">
+        <h2 class="h2">One class, two servers</h2>
+        <p class="lede">This class compiles in the Unity project and in the console server. Drawing, sound and input go in a second partial file that only Unity compiles.</p>
+<pre class="code"><span class="c">// Player.cs, using lines left out</span>
+[NetworkStateModel(<span class="s">"PlayerStats"</span>)]
+<span class="k">public sealed partial class</span> Player : NetworkBehaviour
+{
+    [NetworkState(OnChanged = <span class="k">nameof</span>(OnJumpsChanged))]
+    <span class="k">private uint</span> jumps;
+
+    [ServerRpc]
+    <span class="k">private void</span> Jump()
+    {
+        NetworkObject.Position += Vector3.UnitY;
+        jumps++;
+    }
+
+    <span class="k">private void</span> OnJumpsChanged(<span class="k">uint</span> previous, <span class="k">uint</span> current)
+    {
+        Log.Info(<span class="s">$"jumps: {previous} -&gt; {current}"</span>);
+    }
+}</pre>
+      </div>
+
+      <div class="stack">
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><td></td><th scope="col">Unity dedicated server</th><th scope="col" class="us">.NET console server</th></tr></thead>
+            <tbody>
+            <tr><td>Server code can use</td><td>Any Unity API</td><td class="us">The package's server API, .NET and your own code</td></tr>
+            <tr><td>Physics</td><td>Unity physics or Rapier</td><td class="us">Rapier</td></tr>
+            <tr><td>Needs on the host</td><td>The Unity server build</td><td class="us">The .NET 8 runtime (not needed with Native AOT)</td></tr>
+            <tr><td>Idle memory, Red Runner server</td><td>150 MiB</td><td class="us">51 MiB, or 19 MiB with Native AOT</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tv-note">The memory figures are medians of 5 runs on WSL2 with no players connected, measured on a version before 0.12.1. The Unity server was a Mono build.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="/assets/redrunner-two-players.png" width="1280" height="720" loading="lazy" alt="Two players running side by side in the online version of Red Runner">
+        <figcaption class="tv-note"><a href="https://github.com/fomoxa/RedRunner">Red Runner</a>, a single-player platformer ported to online play. Its server runs with or without Unity.</figcaption>
+      </figure>
+
+      <div class="stack">
+        <h3 class="h3">Try the console servers without Unity</h3>
+        <p class="body">With the .NET 8 SDK, this starts four game servers and sends in a bot that plays over encrypted UDP:</p>
+<pre class="code">git clone https://github.com/fomoxa/fomoxa-infra-demo.git
+cd fomoxa-infra-demo
+./scripts/run-mock-cluster.sh --bot-test</pre>
+        <p class="body">On Windows, replace the last line with <code>powershell -ExecutionPolicy Bypass -File scripts\run-mock-cluster.ps1 --bot-test</code>.</p>
+      </div>
+
+      <p class="body">The package is built on the Fomoxa protocol, described below. The <a href="/ecosystem/#unity">ecosystem page</a> lists the other packages for Unity, including Rapier physics and a Steam transport.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="protocol">
   <div class="hero-in">
     <p class="eyebrow">Wire format specification · v1.1.1 · Final</p>
 
-    <h1 class="h1">Fomoxa Protocol</h1>
+    <h2 class="h1">Fomoxa Protocol</h2>
 
     <p class="hero-line">
       Same value. Same bytes.<br>
