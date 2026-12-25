@@ -161,7 +161,7 @@
             <span class="phase-when">Done · November 2026</span>
             <span class="phase-t">Releases 0.6.0 and 0.7.0: rooms and bandwidth</span>
             <ul class="card-list">
-              <li>Several instances of one scene on one server, each with its own players and, if needed, its own physics worlds. <a href="https://github.com/fomoxa/unity-docs/blob/main/deploy/multiple-rooms.md">Multiple rooms on one server</a> builds a lobby with rooms.</li>
+              <li>Several instances of one scene on one server, each with its own players and, if needed, its own physics worlds. <a href="https://fomoxa.gitbook.io/unity-docs/deploy/multiple-rooms">Multiple rooms on one server</a> builds a lobby with rooms.</li>
               <li>Smaller updates: the transforms of a tick share one message, positions and rotations are rounded, and axes that did not change are left out.</li>
             </ul>
           </div>
@@ -186,7 +186,7 @@
             <span class="phase-when">Done · December 2026</span>
             <span class="phase-t">Releases 0.9.0 and 0.10.0: one class for Unity and the console server</span>
             <ul class="card-list">
-              <li>The same <code>NetworkBehaviour</code> class compiles in Unity and in a console server, which can be trimmed or compiled with Native AOT. A guide covers <a href="https://github.com/fomoxa/unity-docs/blob/main/console-server/converting.md">converting Unity server code</a>.</li>
+              <li>The same <code>NetworkBehaviour</code> class compiles in Unity and in a console server, which can be trimmed or compiled with Native AOT. A guide covers <a href="https://fomoxa.gitbook.io/unity-docs/console-server/converting">converting Unity server code</a>.</li>
               <li>Child bodies and joints of prefabs on the console server, and Rapier joints that can break or are converted from <code>ConfigurableJoint</code>.</li>
               <li>A Setup window and a Quickstart sample for new projects.</li>
             </ul>
@@ -228,7 +228,7 @@
             <ul class="card-list">
               <li>The specification now says that only the outermost Model evolves, limits nesting to 64 levels and checks array counts against the bytes that remain. The bytes of valid messages did not change.</li>
               <li><code>fomoxac</code> 0.2.4 generates decoders that follow these rules. Before, a message of a few bytes could make a decoder allocate a very large array.</li>
-              <li><code>com.fomoxa.networking</code> 0.12.1 and its companion packages ship with the new generator. <a href="https://github.com/fomoxa/unity-docs/blob/main/release-notes.md#0121">Update public servers</a>.</li>
+              <li><code>com.fomoxa.networking</code> 0.12.1 and its companion packages ship with the new generator. <a href="https://fomoxa.gitbook.io/unity-docs/get-started/release-notes#id-0.12.1">Update public servers</a>.</li>
             </ul>
           </div>
         </div>
