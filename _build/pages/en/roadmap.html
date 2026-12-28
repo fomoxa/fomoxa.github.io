@@ -3,7 +3,7 @@
     <p class="eyebrow">Roadmap · updated December 2026</p>
     <h1 class="h1">What is done, and what comes next</h1>
     <p class="hero-sub">
-      The specification is final. The work since then has been on Unity: <code>com.fomoxa.networking</code> 0.12.2
+      The specification is final. The work since then has been on Unity: <code>com.fomoxa.networking</code> 0.12.4
       is out with a Rapier physics backend, a Steam transport, fRPC services, a console server and a game backend template.
       What comes next follows what games need.
     </p>
@@ -192,6 +192,17 @@
             <span class="phase-t">Release 0.12.2: a player who leaves is reported as leaving</span>
             <ul class="card-list">
               <li>When a client calls <code>StopConnection</code> over WebSocket or TCP, the server now reports <code>PeerClosed</code>. Before, mostly behind a proxy, some leaves were reported as <code>TransportError</code>. Players need a new build to get the fix. <a href="https://fomoxa.gitbook.io/unity-docs/get-started/release-notes#id-0.12.2">Release notes</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Done · December 2026</span>
+            <span class="phase-t">Releases 0.12.3 and 0.12.4: Unity 6.3 LTS</span>
+            <ul class="card-list">
+              <li>The Unity packages now install on Unity 6000.3 (Unity 6.3 LTS) or later. Until now they needed 6000.5. The Quickstart sample also shows its player correctly in projects that use URP. <a href="https://fomoxa.gitbook.io/unity-docs/get-started/release-notes#id-0.12.4">Release notes</a>.</li>
             </ul>
           </div>
         </div>
