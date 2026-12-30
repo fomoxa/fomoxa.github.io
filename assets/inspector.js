@@ -32,8 +32,8 @@
   function parseSchema(text) {
     var schema = { models: {}, enums: {}, order: [] };
     var source = stripComments(text || '');
-    var re = /\b(model|enum)\s+([A-Za-z_]\w*)\s*\{([^{}]*)\}/g;
-    var leftover = source.replace(re, function (all, kind, name, body) {
+    var re = /\b(model|enum)\s+([A-Za-z_]\w*)\s*(?::\s*([A-Za-z_]\w*)\s*)?\{([^{}]*)\}/g;
+    var leftover = source.replace(re, function (all, kind, name, integer, body) {
       if (schema.models[name] || schema.enums[name]) {
         throw WireError('Schema', 'duplicate declaration: ' + name);
       }
@@ -42,6 +42,7 @@
       }
       var parts = body.split(/[;,\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
       if (kind === 'model') {
+        if (integer) { throw WireError('Schema', 'a model declares no integer type: ' + name); }
         var fields = [];
         var seen = {};
         parts.forEach(function (part) {
@@ -53,6 +54,10 @@
         });
         schema.models[name] = { name: name, fields: fields };
       } else {
+        var carrier = PRIMS[integer ? integer.toLowerCase() : 'u32'];
+        if (!carrier || carrier.f !== 'int') {
+          throw WireError('Schema', 'enum ' + name + ' needs an integer type, got "' + integer + '"');
+        }
         var members = [];
         var next = 0n;
         var names = {};
@@ -60,15 +65,14 @@
           var m = /^([A-Za-z_]\w*)\s*(?:=\s*(\S+))?$/.exec(part);
           if (!m) { throw WireError('Schema', 'expected "Member = value" in enum ' + name + ', got "' + part + '"'); }
           var value = m[2] !== undefined ? parseIntegerText(m[2]) : next;
-          if (value === null || value < 0n || value > 0xFFFFFFFFn) {
-            throw WireError('Schema', 'enum value out of UInt32 range: ' + name + '.' + m[1]);
-          }
+          if (value === null) { throw WireError('Schema', 'enum value is not an integer: ' + name + '.' + m[1]); }
+          checkRange(value, carrier, name + '.' + m[1]);
           if (names[m[1]]) { throw WireError('Schema', 'duplicate member ' + name + '.' + m[1]); }
           names[m[1]] = true;
           members.push({ name: m[1], value: value });
           next = value + 1n;
         });
-        schema.enums[name] = { name: name, members: members };
+        schema.enums[name] = { name: name, p: carrier, members: members };
       }
       schema.order.push(name);
       return ' ';
@@ -295,6 +299,10 @@
     return bigEndian ? out.reverse() : out;
   }
 
+  function enumText(type, member, value) {
+    return member ? type.name + '::' + member.name + ' = ' + value : type.name + ' = ' + value + ' (no member)';
+  }
+
   function checkRange(v, p, path) {
     var min = p.signed ? -(1n << (p.bits - 1n)) : 0n;
     var max = p.signed ? (1n << (p.bits - 1n)) - 1n : (1n << p.bits) - 1n;
@@ -411,7 +419,7 @@
 
   function alignOf(type, schema) {
     if (type.k === 'prim') { return type.p.size; }
-    if (type.k === 'enum') { return 4; }
+    if (type.k === 'enum') { return schema.enums[type.name].p.size; }
     if (type.k === 'model') {
       return schema.models[type.name].fields.reduce(function (a, f) { return Math.max(a, alignOf(f.type, schema)); }, 1);
     }
@@ -468,20 +476,23 @@
       case 'enum': {
         var en = schema.enums[type.name];
         var member = null;
+        var ev = null;
         if (node.t === 'id' || node.t === 'str') {
           var nm = node.v.replace(new RegExp('^' + type.name + '(::|\\.)'), '');
           member = en.members.filter(function (m) { return m.name === nm; })[0];
-          if (!member) { throw WireError('Enum', path + ': ' + type.name + ' has no member "' + nm + '"', { vector: 'N-040' }); }
+          if (!member) { throw WireError('Enum', path + ': ' + type.name + ' has no member "' + nm + '"'); }
+          ev = member.value;
         } else if (node.t === 'num') {
-          var ev = parseIntegerText(node.raw);
+          ev = parseIntegerText(node.raw);
+          if (ev === null) { throw WireError('Type', path + ': enum expects a member name or an integer'); }
+          checkRange(ev, en.p, path);
           member = en.members.filter(function (m) { return m.value === ev; })[0];
-          if (!member) { throw WireError('Enum', path + ': ' + node.raw + ' is not a defined ' + type.name + ' value', { vector: 'N-040' }); }
         } else {
-          throw WireError('Type', path + ': enum expects a member name');
+          throw WireError('Type', path + ': enum expects a member name or an integer');
         }
-        var esize = opts.enumByte ? 1 : 4;
-        out.push(intBytes(member.value, esize, opts.bigEndian), {
-          path: path, f: 'enum', type: type.name, text: type.name + '::' + member.name + ' = ' + member.value
+        var esize = opts.enumByte ? 1 : en.p.size;
+        out.push(intBytes(ev, esize, opts.bigEndian), {
+          path: path, f: 'enum', type: type.name, text: enumText(type, member, ev)
         });
         return;
       }
@@ -560,7 +571,7 @@
   function minSize(type, schema) {
     switch (type.k) {
       case 'prim': return type.p.size;
-      case 'enum': return 4;
+      case 'enum': return schema.enums[type.name].p.size;
       case 'model':
         return schema.models[type.name].fields.reduce(function (a, f) { return a + minSize(f.type, schema); }, 0);
       default: return 4;
@@ -645,14 +656,11 @@
         return quote(s);
       }
       case 'enum': {
-        var ev = leInt(r.take(4, path, 'enum'), false);
         var en = schema.enums[type.name];
+        var ev = leInt(r.take(en.p.size, path, 'enum'), en.p.signed);
         var member = en.members.filter(function (m) { return m.value === ev; })[0];
-        if (!member) {
-          throw WireError('UndefinedEnum', path + ': ' + ev + ' is not a defined ' + type.name + ' value', { at: start, vector: 'N-040' });
-        }
-        r.seg(start, path, 'enum', type.name, type.name + '::' + member.name + ' = ' + ev);
-        return member.name;
+        r.seg(start, path, 'enum', type.name, enumText(type, member, ev));
+        return member ? member.name : ev.toString();
       }
       case 'array': {
         var count = Number(leInt(r.take(4, path + '.count', 'element count'), false));

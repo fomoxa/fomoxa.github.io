@@ -70,7 +70,7 @@
             <span class="phase-when">Done · 2026</span>
             <span class="phase-t">Specification and foundations</span>
             <ul class="card-list">
-              <li>RFC-0001, RFC-0002 and RFC-0003, now at v1.1.1, Final, in English and Vietnamese.</li>
+              <li>RFC-0001, RFC-0002 and RFC-0003, now at v1.2.0, Final, in English and Vietnamese.</li>
               <li>Version skew rules: fields appended or removed at the end of the outermost Model (RFC-0002 §9.1).</li>
               <li><code>fomoxac</code>, now 0.2.4: codecs for Rust, Go, C#, C, C++, TypeScript and JavaScript, plus <code>compat</code>, <code>ci</code>, <code>--watch</code> and <code>fomoxa-inspect</code>.</li>
               <li>Sample runtimes: <code>fomoxa-net</code> (Rust), <code>Fomoxa.Net</code> (C#), Go, C/C++ and <code>@fomoxa/net</code> (Node.js).</li>
@@ -255,6 +255,17 @@
           </div>
         </div>
 
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Done · December 2026</span>
+            <span class="phase-t">RFC 1.2.0: enums declare their integer type</span>
+            <ul class="card-list">
+              <li>An enum can now take one, two or eight bytes when the schema says so. An enum that declares nothing is still a <code>u32</code> with the same bytes. A decoder keeps a value it has no member for, so a new member no longer breaks readers with the old schema.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="phase phase-now">
           <span class="phase-dot" aria-hidden="true"></span>
           <div class="phase-body">
@@ -330,7 +341,7 @@
     <span>Created by <strong>Ha Duy Thang</strong></span>
   </div>
   <p class="foot-copy">
-    Specification v1.1.1 · Final · Copyright © 2026 Ha Duy Thang ·
+    Specification v1.2.0 · Final · Copyright © 2026 Ha Duy Thang ·
     Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   </p>
   <p class="foot-copy foot-legal">

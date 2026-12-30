@@ -138,7 +138,7 @@ cd fomoxa-infra-demo
 <!-- ============ HERO ============ -->
 <section class="hero" id="protocol">
   <div class="hero-in">
-    <p class="eyebrow">Wire format specification · v1.1.1 · Final</p>
+    <p class="eyebrow">Wire format specification · v1.2.0 · Final</p>
 
     <h2 class="h1">Fomoxa Protocol</h2>
 
@@ -553,14 +553,16 @@ Array&lt;Array&lt;u8&gt;&gt; [[1,2],[]]
 
         <article class="wf">
           <h3 class="wf-h">Enum</h3>
-          <p class="wf-p">Always <code>UInt32</code>. Four bytes, regardless of how few members it declares.</p>
-<pre class="wf-b">enum PlayerState { Idle=0, Walk=1, Run=2, Jump=3 }
+          <p class="wf-p">The integer type its schema declares, <code>u32</code> by default. The member count never changes the size.</p>
+<pre class="wf-b">enum PlayerState  { Idle=0, Walk=1, Run=2, Jump=3 }
+enum ItemKind: u8 { Seed=0, Tool=1, Fish=2 }
+enum Facing: i32  { None=-1, North=0, South=1 }
 
-Idle → <span class="by">[00 00 00 00]</span>
 Walk → <span class="by">[01 00 00 00]</span>
-Jump → <span class="by">[03 00 00 00]</span>
-99   → <span class="bad">invalid - outside the defined set</span></pre>
-          <p class="wf-n">A protocol decision, not a storage optimization. There is nothing for two peers to negotiate.</p>
+Fish → <span class="by">[02]</span>
+None → <span class="by">[FF FF FF FF]</span>
+PlayerState 99 → <span class="by">[63 00 00 00]</span>  valid, kept as 99</pre>
+          <p class="wf-n">Both sides read the type from the schema, so there is nothing for two peers to negotiate. A value without a member is kept, and the application decides what it means.</p>
         </article>
       </div>
 
@@ -788,11 +790,14 @@ model GameMessage {
               <tr><td class="vid">E-001</td><td class="vin"><code>PlayerState::Idle</code></td><td class="vout">00 00 00 00</td></tr>
               <tr><td class="vid">E-002</td><td class="vin"><code>PlayerState::Walk</code></td><td class="vout">01 00 00 00</td></tr>
               <tr><td class="vid">E-003</td><td class="vin"><code>PlayerState::Jump</code></td><td class="vout">03 00 00 00</td></tr>
-              <tr><td class="vid">E-010</td><td class="vin">Encoded size of any enum</td><td class="vout"><span class="nil">always 4 bytes</span></td></tr>
+              <tr><td class="vid">E-004</td><td class="vin"><code>ItemKind::Fish</code></td><td class="vout">02</td></tr>
+              <tr><td class="vid">E-006</td><td class="vin"><code>Facing::None</code></td><td class="vout">FF FF FF FF</td></tr>
+              <tr><td class="vid">E-010</td><td class="vin">Encoded size of any enum</td><td class="vout"><span class="nil">the size of its declared type, 4 bytes by default</span></td></tr>
+              <tr><td class="vid">E-020</td><td class="vin"><code>PlayerState</code> 99, no member</td><td class="vout">63 00 00 00</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="tv-note">E-010 catches implementations that “optimize” a four-member enum down to one byte.</p>
+        <p class="tv-note">E-010 catches implementations that “optimize” a four-member enum down to one byte. E-020 MUST NOT be rejected: the decoder keeps the value 99.</p>
       </div>
 
       <div class="tv-group">
@@ -831,7 +836,6 @@ model GameMessage {
               <tr><td class="vid">N-030</td><td class="vout"><code>Array&lt;u32&gt;</code> · 03 00 00 00 01 00 00 00</td><td class="vin"><span class="rej">reject</span> · count 3, one element</td></tr>
               <tr><td class="vid">N-031</td><td class="vout"><code>Array&lt;u32&gt;</code> · FF FF FF FF</td><td class="vin"><span class="rej">reject</span> · before allocating</td></tr>
               <tr><td class="vid">N-034</td><td class="vout"><code>Array&lt;ItemV1&gt;</code> · 40 42 0F 00</td><td class="vin"><span class="rej">reject</span> · count 1000000, no bytes remain</td></tr>
-              <tr><td class="vid">N-040</td><td class="vout"><code>enum{0,1}</code> · 63 00 00 00</td><td class="vin"><span class="rej">reject</span> · value 99 undefined</td></tr>
               <tr><td class="vid">N-050</td><td class="vout"><code>Body</code> · 00 00 C0 3F 00 00 20 40</td><td class="vin"><span class="rej">reject</span> · bytes run out inside <code>pos</code></td></tr>
               <tr><td class="vid">N-051</td><td class="vout"><code>Array&lt;ItemV2&gt;</code> · 01 00 00 00 2A 00 00 00</td><td class="vin"><span class="rej">reject</span> · the element has no <code>name</code></td></tr>
               <tr><td class="vid">N-052</td><td class="vout"><code>Node{ children: Array&lt;Node&gt; }</code> · 01 00 00 00 × 65, 00 00 00 00</td><td class="vin"><span class="rej">reject</span> · nested deeper than 64 levels</td></tr>
@@ -1004,7 +1008,7 @@ model GameMessage {
     <span>Created by <strong>Ha Duy Thang</strong></span>
   </div>
   <p class="foot-copy">
-    Specification v1.1.1 · Final · Copyright © 2026 Ha Duy Thang ·
+    Specification v1.2.0 · Final · Copyright © 2026 Ha Duy Thang ·
     Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   </p>
   <p class="foot-copy foot-legal">

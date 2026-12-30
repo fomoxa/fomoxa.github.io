@@ -70,7 +70,7 @@
             <span class="phase-when">Đã xong · 2026</span>
             <span class="phase-t">Specification và nền tảng</span>
             <ul class="card-list">
-              <li>RFC-0001, RFC-0002 và RFC-0003, nay ở v1.1.1, Final, bằng tiếng Anh và tiếng Việt.</li>
+              <li>RFC-0001, RFC-0002 và RFC-0003, nay ở v1.2.0, Final, bằng tiếng Anh và tiếng Việt.</li>
               <li>Quy tắc version skew: field thêm hoặc bỏ ở cuối Model ngoài cùng (RFC-0002 §9.1).</li>
               <li><code>fomoxac</code>, nay là 0.2.4: codec cho Rust, Go, C#, C, C++, TypeScript và JavaScript, cùng <code>compat</code>, <code>ci</code>, <code>--watch</code> và <code>fomoxa-inspect</code>.</li>
               <li>Các runtime mẫu: <code>fomoxa-net</code> (Rust), <code>Fomoxa.Net</code> (C#), Go, C/C++ và <code>@fomoxa/net</code> (Node.js).</li>
@@ -255,6 +255,17 @@
           </div>
         </div>
 
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Đã xong · tháng 12/2026</span>
+            <span class="phase-t">RFC 1.2.0: enum khai kiểu số nguyên của nó</span>
+            <ul class="card-list">
+              <li>Enum có thể chiếm một, hai hay tám byte khi schema ghi như vậy. Enum không khai gì vẫn là <code>u32</code> với byte như cũ. Decoder giữ nguyên giá trị không khớp thành viên nào, nên thêm một thành viên không còn làm hỏng bên đọc dùng schema cũ.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="phase phase-now">
           <span class="phase-dot" aria-hidden="true"></span>
           <div class="phase-body">
@@ -330,7 +341,7 @@
     <span>Tác giả <strong>Hà Duy Thắng</strong></span>
   </div>
   <p class="foot-copy">
-    Specification v1.1.1 · Final · Copyright © 2026 Ha Duy Thang ·
+    Specification v1.2.0 · Final · Copyright © 2026 Ha Duy Thang ·
     Cấp phép theo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   </p>
   <p class="foot-copy foot-legal">

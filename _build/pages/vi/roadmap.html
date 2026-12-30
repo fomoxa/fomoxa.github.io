@@ -22,7 +22,7 @@
             <span class="phase-when">Đã xong · 2026</span>
             <span class="phase-t">Specification và nền tảng</span>
             <ul class="card-list">
-              <li>RFC-0001, RFC-0002 và RFC-0003, nay ở v1.1.1, Final, bằng tiếng Anh và tiếng Việt.</li>
+              <li>RFC-0001, RFC-0002 và RFC-0003, nay ở v1.2.0, Final, bằng tiếng Anh và tiếng Việt.</li>
               <li>Quy tắc version skew: field thêm hoặc bỏ ở cuối Model ngoài cùng (RFC-0002 §9.1).</li>
               <li><code>fomoxac</code>, nay là 0.2.4: codec cho Rust, Go, C#, C, C++, TypeScript và JavaScript, cùng <code>compat</code>, <code>ci</code>, <code>--watch</code> và <code>fomoxa-inspect</code>.</li>
               <li>Các runtime mẫu: <code>fomoxa-net</code> (Rust), <code>Fomoxa.Net</code> (C#), Go, C/C++ và <code>@fomoxa/net</code> (Node.js).</li>
@@ -203,6 +203,17 @@
             <span class="phase-t">Bản 0.12.3 và 0.12.4: Unity 6.3 LTS</span>
             <ul class="card-list">
               <li>Các package Unity nay cài được trên Unity 6000.3 (Unity 6.3 LTS) trở lên. Trước đây chúng cần 6000.5. Sample Quickstart cũng hiện đúng nhân vật trong project dùng URP. <a href="https://fomoxa.gitbook.io/unity-docs/vi/bat-dau/release-notes#id-0124">Ghi chú phát hành</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Đã xong · tháng 12/2026</span>
+            <span class="phase-t">RFC 1.2.0: enum khai kiểu số nguyên của nó</span>
+            <ul class="card-list">
+              <li>Enum có thể chiếm một, hai hay tám byte khi schema ghi như vậy. Enum không khai gì vẫn là <code>u32</code> với byte như cũ. Decoder giữ nguyên giá trị không khớp thành viên nào, nên thêm một thành viên không còn làm hỏng bên đọc dùng schema cũ.</li>
             </ul>
           </div>
         </div>
