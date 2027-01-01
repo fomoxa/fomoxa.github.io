@@ -48,10 +48,10 @@
 
 <section class="hero hero-page" id="top">
   <div class="hero-in">
-    <p class="eyebrow">Roadmap · updated December 2026</p>
+    <p class="eyebrow">Roadmap · updated January 2027</p>
     <h1 class="h1">What is done, and what comes next</h1>
     <p class="hero-sub">
-      The specification is final. The work since then has been on Unity: <code>com.fomoxa.networking</code> 0.13.0
+      The specification is final. The work since then has been on Unity: <code>com.fomoxa.networking</code> 0.14.0
       is out with a Rapier physics backend, a Steam transport, fRPC services, a console server and a game backend template.
       What comes next follows what games need.
     </p>
@@ -273,6 +273,29 @@
             <span class="phase-t">Release 0.13.0: data classes without wire types</span>
             <ul class="card-list">
               <li>Mark a class with <code>[NetworkData]</code> and the package works out the wire types from its C# types. The class can go in RPCs, state and network lists, and it can hold enums. Existing <code>[Network]</code> models keep working. <a href="https://fomoxa.gitbook.io/unity-docs/get-started/release-notes#id-0.13.0">Release notes</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Done · December 2026</span>
+            <span class="phase-t">Release 0.14.0: enums in RPCs, state and collections</span>
+            <ul class="card-list">
+              <li>Enums work in RPC parameters, messages, synchronized state and network collections, without an attribute. Classes marked <code>[NetworkData]</code> can be in any script under <code>Assets</code>. <a href="https://fomoxa.gitbook.io/unity-docs/get-started/release-notes#id-0.14.0">Release notes</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Done · January 2027</span>
+            <span class="phase-t">fRPC 0.1.24 and a cluster demo with three backends</span>
+            <ul class="card-list">
+              <li>A backend call that waits, for example for a match, no longer keeps the CPU busy. The directory can wait for its game servers after a restart, so an occupied room stays on its server. <a href="https://fomoxa.gitbook.io/unity-docs/get-started/release-notes#companion-releases-after-0.14.0">Release notes</a>.</li>
+              <li>The <a href="https://github.com/fomoxa/fomoxa-infra-demo">cluster demo</a> keeps its accounts and matchmaking in Postgres, and can run three backends on three database nodes. The documentation shows <a href="https://fomoxa.gitbook.io/unity-docs/examples/infra-demo/deploy/high-availability">what players notice when a part of it stops</a>.</li>
             </ul>
           </div>
         </div>

@@ -1,9 +1,9 @@
 <section class="hero hero-page" id="top">
   <div class="hero-in">
-    <p class="eyebrow">Lộ trình · cập nhật tháng 12/2026</p>
+    <p class="eyebrow">Lộ trình · cập nhật tháng 1/2027</p>
     <h1 class="h1">Đã xong gì, và tiếp theo là gì</h1>
     <p class="hero-sub">
-      Specification đã final. Từ đó việc tập trung vào Unity: <code>com.fomoxa.networking</code> 0.13.0 đã phát
+      Specification đã final. Từ đó việc tập trung vào Unity: <code>com.fomoxa.networking</code> 0.14.0 đã phát
       hành, kèm backend physics Rapier, transport Steam, dịch vụ fRPC, server console và template backend cho game.
       Các bước tiếp theo đi theo nhu cầu của game.
     </p>
@@ -225,6 +225,29 @@
             <span class="phase-t">Bản 0.13.0: lớp dữ liệu không cần ghi wire type</span>
             <ul class="card-list">
               <li>Đánh dấu một lớp bằng <code>[NetworkData]</code>, package tự suy wire type từ kiểu C#. Lớp đó dùng được trong RPC, state và danh sách mạng, và chứa được enum. Model <code>[Network]</code> đang có vẫn chạy như cũ. <a href="https://fomoxa.gitbook.io/unity-docs/vi/bat-dau/release-notes#id-0130">Ghi chú phát hành</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Đã xong · tháng 12/2026</span>
+            <span class="phase-t">Bản 0.14.0: enum trong RPC, state và collection</span>
+            <ul class="card-list">
+              <li>Enum dùng được trong tham số RPC, message, state đồng bộ và các collection mạng, không cần attribute nào. Lớp đánh dấu <code>[NetworkData]</code> đặt được trong bất kỳ script nào dưới <code>Assets</code>. <a href="https://fomoxa.gitbook.io/unity-docs/vi/bat-dau/release-notes#id-0140">Ghi chú phát hành</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Đã xong · tháng 1/2027</span>
+            <span class="phase-t">fRPC 0.1.24 và demo cụm server với ba backend</span>
+            <ul class="card-list">
+              <li>Lời gọi tới backend phải chờ, ví dụ chờ ghép trận, không còn giữ CPU bận. Directory có thể chờ các game server sau khi khởi động lại, nên phòng đang có người ở nguyên server của nó. <a href="https://fomoxa.gitbook.io/unity-docs/vi/bat-dau/release-notes#companion-releases-after-0140">Ghi chú phát hành</a>.</li>
+              <li><a href="https://github.com/fomoxa/fomoxa-infra-demo">Demo cụm server</a> giữ tài khoản và ghép trận trong Postgres, và chạy được ba backend trên ba node cơ sở dữ liệu. Tài liệu chỉ rõ <a href="https://fomoxa.gitbook.io/unity-docs/vi/vi-du/infra-demo/deploy/high-availability">người chơi nhận ra điều gì khi một phần của cụm dừng</a>.</li>
             </ul>
           </div>
         </div>
