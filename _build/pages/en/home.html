@@ -60,7 +60,7 @@
             <tbody>
             <tr><td>Server code can use</td><td>Any Unity API</td><td class="us">The package's server API, .NET and your own code</td></tr>
             <tr><td>Physics</td><td>Unity physics or Rapier</td><td class="us">Rapier</td></tr>
-            <tr><td>Needs on the host</td><td>The Unity server build</td><td class="us">The .NET 8 runtime (not needed with Native AOT)</td></tr>
+            <tr><td>Needs on the host</td><td>The Unity server build</td><td class="us">The .NET 10 runtime (not needed with Native AOT)</td></tr>
             <tr><td>Idle memory, Red Runner server</td><td>150 MiB</td><td class="us">51 MiB, or 19 MiB with Native AOT</td></tr>
             </tbody>
           </table>
@@ -75,7 +75,7 @@
 
       <div class="stack">
         <h3 class="h3">Try the console servers without Unity</h3>
-        <p class="body">With the .NET 8 SDK, this starts four game servers and sends in a bot that plays over encrypted UDP:</p>
+        <p class="body">With the .NET 10 SDK, this starts four game servers and sends in a bot that plays over encrypted UDP:</p>
 <pre class="code">git clone https://github.com/fomoxa/fomoxa-infra-demo.git
 cd fomoxa-infra-demo
 ./scripts/run-mock-cluster.sh --bot-test</pre>

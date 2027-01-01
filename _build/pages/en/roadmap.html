@@ -3,7 +3,7 @@
     <p class="eyebrow">Roadmap · updated January 2027</p>
     <h1 class="h1">What is done, and what comes next</h1>
     <p class="hero-sub">
-      The specification is final. The work since then has been on Unity: <code>com.fomoxa.networking</code> 0.14.0
+      The specification is final. The work since then has been on Unity: <code>com.fomoxa.networking</code> 0.15.0
       is out with a Rapier physics backend, a Steam transport, fRPC services, a console server and a game backend template.
       What comes next follows what games need.
     </p>
@@ -252,6 +252,18 @@
           </div>
         </div>
 
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Done · January 2027</span>
+            <span class="phase-t">Release 0.15.0: what a version number promises</span>
+            <ul class="card-list">
+              <li>A patch no longer changes the public API, and the companion packages accept every patch of a minor version. Each change is compared with the last release, and the last release plays against the new code. <a href="https://fomoxa.gitbook.io/unity-docs/get-started/versions">Versions and compatibility</a>.</li>
+              <li>The console server and the backend template run on .NET 10. <a href="https://fomoxa.gitbook.io/unity-docs/get-started/release-notes#id-0.15.0">Release notes</a>.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="phase phase-now">
           <span class="phase-dot" aria-hidden="true"></span>
           <div class="phase-body">
@@ -260,6 +272,20 @@
             <p class="body">
               Before Unity 7 leaves beta, the package replaces the Unity APIs that Unity 7 is going to remove and clears the
               new analyzer warnings, in the package and in the code it generates. Unity 6 stays supported.
+            </p>
+            <span class="status s-plan inline">Planned</span>
+          </div>
+        </div>
+
+        <div class="phase">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Then</span>
+            <span class="phase-t">Version 1.0</span>
+            <p class="body">
+              1.0 comes after three months without a release that breaks the public API, counted from 0.15.0, and after
+              a released game by someone outside the project runs well on the package. From then on the public API
+              stays the same until 2.0.
             </p>
             <span class="status s-plan inline">Planned</span>
           </div>

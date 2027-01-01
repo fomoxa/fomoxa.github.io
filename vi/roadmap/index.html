@@ -51,7 +51,7 @@
     <p class="eyebrow">Lộ trình · cập nhật tháng 1/2027</p>
     <h1 class="h1">Đã xong gì, và tiếp theo là gì</h1>
     <p class="hero-sub">
-      Specification đã final. Từ đó việc tập trung vào Unity: <code>com.fomoxa.networking</code> 0.14.0 đã phát
+      Specification đã final. Từ đó việc tập trung vào Unity: <code>com.fomoxa.networking</code> 0.15.0 đã phát
       hành, kèm backend physics Rapier, transport Steam, dịch vụ fRPC, server console và template backend cho game.
       Các bước tiếp theo đi theo nhu cầu của game.
     </p>
@@ -300,6 +300,18 @@
           </div>
         </div>
 
+        <div class="phase phase-done">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Đã xong · tháng 1/2027</span>
+            <span class="phase-t">Bản 0.15.0: số phiên bản cam kết điều gì</span>
+            <ul class="card-list">
+              <li>Bản vá không còn đổi public API, và các package đi kèm nhận mọi bản vá của một bản số giữa. Mỗi thay đổi được so với bản phát hành gần nhất, và bản phát hành gần nhất được cho chơi với code mới. <a href="https://fomoxa.gitbook.io/unity-docs/vi/bat-dau/versions">Phiên bản và tương thích</a>.</li>
+              <li>Server console và template backend chạy trên .NET 10. <a href="https://fomoxa.gitbook.io/unity-docs/vi/bat-dau/release-notes#id-0150">Ghi chú phát hành</a>.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="phase phase-now">
           <span class="phase-dot" aria-hidden="true"></span>
           <div class="phase-body">
@@ -308,6 +320,19 @@
             <p class="body">
               Trước khi Unity 7 hết giai đoạn beta, package thay các API mà Unity 7 sắp gỡ và xử lý các cảnh báo mới của
               analyzer, trong package lẫn trong code được sinh ra. Unity 6 vẫn được hỗ trợ.
+            </p>
+            <span class="status s-plan inline">Dự kiến</span>
+          </div>
+        </div>
+
+        <div class="phase">
+          <span class="phase-dot" aria-hidden="true"></span>
+          <div class="phase-body">
+            <span class="phase-when">Sau đó</span>
+            <span class="phase-t">Phiên bản 1.0</span>
+            <p class="body">
+              1.0 ra sau ba tháng không có bản phát hành nào phá public API, tính từ 0.15.0, và sau khi một game đã
+              phát hành của người ngoài dự án chạy ổn định trên package. Từ đó public API giữ nguyên tới 2.0.
             </p>
             <span class="status s-plan inline">Dự kiến</span>
           </div>

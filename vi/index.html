@@ -108,7 +108,7 @@
             <tbody>
             <tr><td>Code server dùng được</td><td>Mọi API của Unity</td><td class="us">Server API của package, .NET và code của bạn</td></tr>
             <tr><td>Physics</td><td>Physics của Unity hoặc Rapier</td><td class="us">Rapier</td></tr>
-            <tr><td>Máy chủ cần có</td><td>Bản build server Unity</td><td class="us">.NET 8 runtime (không cần nếu dùng Native AOT)</td></tr>
+            <tr><td>Máy chủ cần có</td><td>Bản build server Unity</td><td class="us">.NET 10 runtime (không cần nếu dùng Native AOT)</td></tr>
             <tr><td>Bộ nhớ khi rảnh, server Red Runner</td><td>150 MiB</td><td class="us">51 MiB, hoặc 19 MiB với Native AOT</td></tr>
             </tbody>
           </table>
@@ -123,7 +123,7 @@
 
       <div class="stack">
         <h3 class="h3">Thử server console không cần Unity</h3>
-        <p class="body">Với .NET 8 SDK, các lệnh này khởi động bốn game server rồi cho một bot vào chơi qua UDP mã hóa:</p>
+        <p class="body">Với .NET 10 SDK, các lệnh này khởi động bốn game server rồi cho một bot vào chơi qua UDP mã hóa:</p>
 <pre class="code">git clone https://github.com/fomoxa/fomoxa-infra-demo.git
 cd fomoxa-infra-demo
 ./scripts/run-mock-cluster.sh --bot-test</pre>
